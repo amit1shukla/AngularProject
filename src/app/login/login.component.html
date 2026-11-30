@@ -1,0 +1,22 @@
+<div align="center">
+  <h1>Login</h1>
+<h3 style="color: red;">{{form.errorMessage}}</h3>
+<h3 style="color: green;">{{form.successMessage}}</h3>
+  <form (submit)="login()">
+    <table>
+        <tr>
+            <td>Login:</td>
+            <td><input type="text" name="login" [(ngModel)]="form.data.login" placeholder="Enter your login"></td>
+        </tr>
+         <tr>
+            <td>Password:</td>
+            <td><input type="password" name="password" [(ngModel)]="form.data.password" placeholder="Enter your password"></td>
+        </tr>
+        <tr>
+            <th></th>
+            <td><input type="submit" value="Login"></td>
+        </tr>
+    </table>
+  </form>
+
+</div>
