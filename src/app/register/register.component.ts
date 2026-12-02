@@ -1,5 +1,6 @@
 
 import { Component } from '@angular/core';
+import { HttpserviceService } from '../httpservice.service';
 
 @Component({
   selector: 'app-register',
@@ -9,52 +10,34 @@ import { Component } from '@angular/core';
 export class RegisterComponent {
 
   form: any = {
-
-    data: {
-      name: '',
-      email: '',
-      password: '',
-      confirmPassword: ''
-    },
-
+    data: {},
     successMessage: '',
-    errorMessage: ''
+    errorMessage: '',
+    inputerror: {}
 
   };
 
-  constructor() {}
+  constructor(private httpService: HttpserviceService) { }
 
-  register() {
-
+  signUp() {
     this.form.successMessage = '';
     this.form.errorMessage = '';
+    this.form.inputerror = {};
 
-    // Validate empty fields
-    if (
-      !this.form.data.name ||
-      !this.form.data.email ||
-      !this.form.data.password ||
-      !this.form.data.confirmPassword
-    ) {
+    this.httpService.post('http://localhost:8080/Auth/signUp', this.form.data, (response: any) => {
+      console.log('response: ', response);
+      if (response.success == false && response.result.message) {
+        this.form.errorMessage = response.result.message;
+      }
 
-      this.form.errorMessage = 'Please fill all fields';
-      return;
-    }
+      if (response.success == false && response.result.inputerror) {
+        this.form.inputerror = response.result.inputerror;
+      }
 
-    // Validate password
-    if (
-      this.form.data.password !==
-      this.form.data.confirmPassword
-    ) {
-
-      this.form.errorMessage = 'Password does not match';
-      return;
-    }
-
-    // Registration successful
-    this.form.successMessage = 'Registration successful!';
-
-    console.log('Registration Data:', this.form.data);
+      if (response.success == true) {
+        this.form.successMessage = response.result.message;
+      }
+    })
 
   }
 

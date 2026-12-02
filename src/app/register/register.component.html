@@ -1,79 +1,34 @@
-
-
 <div align="center">
-
-  <h1>Register</h1>
-
-  <h3 style="color: red;">
-    {{form.errorMessage}}
-  </h3>
-
-  <h3 style="color: green;">
-    {{form.successMessage}}
-  </h3>
-
-  <form (submit)="register()">
-
+  <h1>User Registration</h1>
+  <h3 style="color: red;">{{form.errorMessage}}</h3>
+  <h3 style="color: green;">{{form.successMessage}}</h3>
+  <form (submit)="signUp()">
     <table>
-
       <tr>
-        <td>Full Name:</td>
-        <td>
-          <input
-            type="text"
-            name="name"
-            [(ngModel)]="form.data.name"
-            placeholder="Enter your full name">
+        <td>FirstName:</td>
+        <td><input type="text" name="firstName" [(ngModel)]="form.data.firstName" placeholder="Enter your first name">
         </td>
+        <td>{{form.inputerror.firstName}}</td>
       </tr>
-
       <tr>
-        <td>Email:</td>
-        <td>
-          <input
-            type="email"
-            name="email"
-            [(ngModel)]="form.data.email"
-            placeholder="Enter your email">
-        </td>
+        <td>LastName:</td>
+        <td><input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter your last name"></td>
+        <td>{{form.inputerror.lastName}}</td>
       </tr>
-
+      <tr>
+        <td>Login:</td>
+        <td><input type="text" name="login" [(ngModel)]="form.data.login" placeholder="Enter your login"></td>
+      </tr>
       <tr>
         <td>Password:</td>
-        <td>
-          <input
-            type="password"
-            name="password"
-            [(ngModel)]="form.data.password"
-            placeholder="Enter your password">
+        <td><input type="password" name="password" [(ngModel)]="form.data.password" placeholder="Enter your password">
         </td>
       </tr>
-
-      <tr>
-        <td>Confirm Password:</td>
-        <td>
-          <input
-            type="password"
-            name="confirmPassword"
-            [(ngModel)]="form.data.confirmPassword"
-            placeholder="Confirm your password">
-        </td>
-      </tr>
-
       <tr>
         <th></th>
-        <td>
-          <input type="submit" value="Register">
-        </td>
+        <td><input type="submit" value="SignUp"></td>
       </tr>
-
     </table>
-
   </form>
-
-  <p>
-    Already have an account?
-    <a routerLink="/login">Login Here</a>
-  </p>
 
 </div>
